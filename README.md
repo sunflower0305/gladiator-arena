@@ -4,6 +4,8 @@
 
 **在线玩：** https://sunflower0305.github.io/gladiator-arena/
 
+- 对比用：[v1 触屏优化前](https://sunflower0305.github.io/gladiator-arena/v1.html) / [v2 触屏优化后](https://sunflower0305.github.io/gladiator-arena/v2.html)
+
 - 电脑：WASD 移动，J / 左键轻击，K / 右键按住蓄力重击，L / E 举盾（出手瞬间举盾 = 弹反），空格翻滚，F 炫技，Q 绝技，Esc / P 暂停。
 - 手机：横屏，左半屏拖动是摇杆，右下角是操作按钮。
 
