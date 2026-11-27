@@ -4,6 +4,7 @@
 
 **在线玩：** https://sunflower0305.github.io/gladiator-arena/
 
+- 最新版：[v4 车轮战 / 兄弟逃亡 / 斯卡洛的包厢](https://sunflower0305.github.io/gladiator-arena/v4.html)（通关不同结局解锁不同玩法）
 - 对比用：[v1 触屏优化前](https://sunflower0305.github.io/gladiator-arena/v1.html) / [v2 触屏优化后](https://sunflower0305.github.io/gladiator-arena/v2.html)
 
 - 电脑：WASD 移动，J / 左键轻击，K / 右键按住蓄力重击，L / E 举盾（出手瞬间举盾 = 弹反），空格翻滚，F 炫技，Q 绝技，Esc / P 暂停。
