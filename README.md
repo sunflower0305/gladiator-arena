@@ -10,7 +10,7 @@
 - 更早：[v7 对话立绘（米拉 / 奥托 / 塔鲁斯 / 斯卡洛 / 狄奥克勒斯 / 瓦罗）](https://sunflower0305.github.io/gladiator-arena/v7.html)
 - 更早：[v6 连击 / 风格评级 + 战后评分卡](https://sunflower0305.github.io/gladiator-arena/v6.html)
 - 更早：[v5 标题页演示战斗 / 画面增强 / 首战教学 / 开场视频](https://sunflower0305.github.io/gladiator-arena/v5.html)
-- 安卓安装包（调试版，内容同 v5）：[BeiLang-debug.apk](https://sunflower0305.github.io/gladiator-arena/BeiLang-debug.apk)
+- 安卓安装包（调试版，0.10.0，内容同 v10）：[BeiLang-v10-debug.apk](https://sunflower0305.github.io/gladiator-arena/BeiLang-v10-debug.apk)；旧版（内容同 v5）：[BeiLang-debug.apk](https://sunflower0305.github.io/gladiator-arena/BeiLang-debug.apk)
 - 更早：[v4 车轮战 / 兄弟逃亡 / 斯卡洛的包厢](https://sunflower0305.github.io/gladiator-arena/v4.html) / [v1 触屏优化前](https://sunflower0305.github.io/gladiator-arena/v1.html) / [v2 触屏优化后](https://sunflower0305.github.io/gladiator-arena/v2.html)
 
 - 电脑：WASD 移动，J / 左键轻击，K / 右键按住蓄力重击，L / E 举盾（出手瞬间举盾 = 弹反），空格翻滚，F 炫技，Q 绝技，Esc / P 暂停。
