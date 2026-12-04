@@ -4,8 +4,9 @@
 
 **在线玩：** https://sunflower0305.github.io/gladiator-arena/
 
-- 最新版（首页就是）：[v7 对话立绘（米拉 / 奥托 / 塔鲁斯 / 斯卡洛 / 狄奥克勒斯 / 瓦罗）](https://sunflower0305.github.io/gladiator-arena/v7.html)
-- 上一版：[v6 连击 / 风格评级 + 战后评分卡](https://sunflower0305.github.io/gladiator-arena/v6.html)
+- 最新版（首页就是）：[v8 过场手绘背景（囚车路 / 训练所 / 宿舍夜 / 最后的晚餐）](https://sunflower0305.github.io/gladiator-arena/v8.html)
+- 上一版：[v7 对话立绘（米拉 / 奥托 / 塔鲁斯 / 斯卡洛 / 狄奥克勒斯 / 瓦罗）](https://sunflower0305.github.io/gladiator-arena/v7.html)
+- 更早：[v6 连击 / 风格评级 + 战后评分卡](https://sunflower0305.github.io/gladiator-arena/v6.html)
 - 更早：[v5 标题页演示战斗 / 画面增强 / 首战教学 / 开场视频](https://sunflower0305.github.io/gladiator-arena/v5.html)
 - 安卓安装包（调试版，内容同 v5）：[BeiLang-debug.apk](https://sunflower0305.github.io/gladiator-arena/BeiLang-debug.apk)
 - 更早：[v4 车轮战 / 兄弟逃亡 / 斯卡洛的包厢](https://sunflower0305.github.io/gladiator-arena/v4.html) / [v1 触屏优化前](https://sunflower0305.github.io/gladiator-arena/v1.html) / [v2 触屏优化后](https://sunflower0305.github.io/gladiator-arena/v2.html)
