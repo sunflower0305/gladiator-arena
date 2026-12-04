@@ -131,6 +131,28 @@
   .fl.dmg { color: #ff6b5e; } .fl.hit { color: #ffd36a; } .fl.crit { color: #ffef9a; font-size: 34px; } .fl.good { color: #8be0a2; font-size: 20px; } .fl.fav { color: var(--gold); font-size: 18px; } .fl.combo { color: #7fd4ff; font-size: 18px; } .fl.bad { color: #d07aff; font-size: 20px; }
   #banner { position: fixed; left: 50%; top: 36%; transform: translate(-50%, -50%); font-size: 44px; font-weight: 900; letter-spacing: 8px; color: var(--gold); text-shadow: 0 4px 16px #000; pointer-events: none; opacity: 0; z-index: 5; white-space: nowrap; }
   #demo_fade { position: fixed; inset: 0; background: #080402; opacity: 0; pointer-events: none; z-index: 1; transition: opacity .6s; } #demo_fade.on { opacity: 1; }
+  /* 连击 */
+  #combo { position: fixed; right: 22px; top: 30%; z-index: 4; pointer-events: none; text-align: right; opacity: 0; transform: translateX(14px); transition: opacity .3s, transform .3s; color: #e8dcc0; text-shadow: 0 2px 6px #000, 0 0 14px rgba(0,0,0,.7); font-style: italic; --cc: #e8dcc0; }
+  #combo.on { opacity: 1; transform: none; }
+  #combo b { font-size: 54px; font-weight: 900; line-height: 1; color: var(--cc); display: inline-block; transform-origin: 100% 60%; }
+  #combo small { font-size: 15px; letter-spacing: 3px; margin-left: 6px; font-weight: 700; }
+  #combo em { font-size: 34px; font-weight: 900; color: var(--cc); margin-right: 12px; font-style: italic; vertical-align: 6px; text-shadow: 0 0 16px var(--cc), 0 2px 6px #000; }
+  #combo span { display: block; font-size: 13px; letter-spacing: 3px; color: var(--cc); min-height: 18px; margin-top: 2px; }
+  #combo div { width: 150px; height: 4px; margin: 5px 0 0 auto; background: rgba(0,0,0,.5); border-radius: 2px; overflow: hidden; } #combo div i { display: block; height: 100%; margin-left: auto; background: var(--cc); }
+  #combo.s1 { --cc: #9fd8ff; } #combo.s2 { --cc: #8be0a2; } #combo.s3 { --cc: #ffd36a; } #combo.s4 { --cc: #ff9a4a; } #combo.s5 { --cc: #ff5a4a; }
+  #combo.pop b { animation: cbpop .2s ease-out; } @keyframes cbpop { 0% { transform: scale(1.45); } 100% { transform: scale(1); } }
+  #combo.brk { --cc: #8a8078; animation: cbbrk .6s ease-in both; } #combo.brk b { text-decoration: line-through; }
+  @keyframes cbbrk { 0% { transform: translateX(-8px); } 15% { transform: translateX(7px); } 30% { transform: translateX(-4px); } 45% { transform: none; opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+  body.touch #combo { top: 24%; right: 12px; } body.touch #combo b { font-size: 36px; } body.touch #combo em { font-size: 24px; } body.touch #combo div { width: 100px; }
+  /* 战后评分卡 */
+  #grade { position: fixed; left: 50%; top: 62%; transform: translateX(-50%); z-index: 5; pointer-events: none; display: none; align-items: center; gap: 18px; padding: 12px 22px 12px 16px; background: linear-gradient(90deg, rgba(12,7,4,.88), rgba(12,7,4,.6)); border: 1px solid rgba(240,180,78,.35); border-radius: 10px; max-width: min(92vw, 640px); --gc: #e8dcc0; }
+  #grade.on { display: flex; animation: grin .35s ease-out both; } @keyframes grin { 0% { opacity: 0; transform: translateX(-50%) translateY(14px); } 100% { opacity: 1; transform: translateX(-50%); } }
+  #grade > b { font-size: 84px; line-height: .9; font-weight: 900; font-style: italic; color: var(--gc); text-shadow: 0 0 22px var(--gc), 0 3px 8px #000; padding: 0 8px; }
+  #grade.on > b { animation: grstamp .45s .12s cubic-bezier(.2,1.6,.4,1) both; } @keyframes grstamp { 0% { transform: scale(3) rotate(-14deg); opacity: 0; } 100% { transform: scale(1) rotate(-6deg); opacity: 1; } }
+  #grade p { margin: 0; font-size: 14px; color: var(--text); } #grade p b { color: var(--gold); } #grade p b.new { color: #7ad08a; }
+  #gr_p { margin-top: 7px !important; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px !important; color: var(--muted) !important; } #gr_p b { color: var(--text) !important; }
+  #grade.gS { --gc: #ff9a4a; } #grade.gA { --gc: #ffd36a; } #grade.gB { --gc: #8be0a2; } #grade.gC { --gc: #9fd8ff; } #grade.gD { --gc: #a89c8c; }
+  body.touch #grade { top: 60%; padding: 6px 14px 6px 8px; gap: 10px; } body.touch #grade > b { font-size: 54px; } body.touch #grade p { font-size: 12px; } body.touch #gr_p { font-size: 10.5px !important; }
   #banner small { display: block; font-size: 16px; letter-spacing: 4px; color: var(--text); text-align: center; font-weight: normal; }
   #banner.show { animation: ban 2s ease-out; }
   @keyframes ban { 0% { opacity: 0; transform: translate(-50%,-50%) scale(1.5); } 12% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%,-58%) scale(1); } }
@@ -368,6 +390,8 @@
 <div id="rotate"><div>📱↻<br>请把手机横过来玩</div></div>
 <div id="sys"><span id="fps" class="glass">--</span><button id="b_pause" class="hide" title="暂停（Esc / P）">⏸</button><button id="b_snd" title="声音">🔊</button><button id="b_set" title="设置">⚙</button></div>
 <div id="demo_fade"></div>
+<div id="combo"><em id="cb_r"></em><b id="cb_n">0</b><small>连击</small><span id="cb_w"></span><div><i id="cb_t"></i></div></div>
+<div id="grade"><b id="gr_g">A</b><div><p id="gr_s"></p><p id="gr_p"></p></div></div>
 <div id="banner"></div>
 <div id="tut" class="glass hide"><small id="tut_n"></small><b id="tut_t"></b><span id="tut_d"></span><i id="tut_p"></i><button class="lnk" id="tut_skip">跳过热身</button></div>
 <div id="subline" class="glass"></div>
@@ -7177,7 +7201,7 @@ window.GLB_DATA = {
     run.p.sta = run.maxSta;
     run.p.favor = Math.max(run.p.favor, 20);
     run.second = has(run, "second") || run.helper === "tiro" || !!(run.relics && run.relics.phoenix);
-    run.st = { time: 0, parries: 0, dodges: 0, staggers: 0, breaks: 0, netCuts: 0, shows: 0, finishers: 0, derives: 0, interrupts: 0, bursts: 0, taken: 0, dealt: 0, best: 0, hits: 0, ults: 0, traps: 0, reflects: 0, launches: 0 };
+    run.st = { time: 0, parries: 0, dodges: 0, staggers: 0, breaks: 0, netCuts: 0, shows: 0, finishers: 0, derives: 0, interrupts: 0, bursts: 0, taken: 0, dealt: 0, best: 0, hits: 0, ults: 0, traps: 0, reflects: 0, launches: 0, maxCombo: 0, style: 0, hurts: 0, blocks: 0 };
     run.demand = opts.def || opts.duo || opts.nodemand ? null : pickDemand(run, def);
   }
   // 二周目：主线对手各带 1–2 个车轮战词条（后几场两个），血厚手重
@@ -7202,15 +7226,38 @@ window.GLB_DATA = {
     return Math.min(st[d.stat] || 0, d.need) + " / " + d.need;
   }
 
+  // 战后评分：赢了才算。满分 100；S / A / B 多给一点赏钱，每场的最好成绩会记下来
+  //   少挨打：只看这一场掉了多少血（带伤进场不吃亏）
+  //   防守：对手打过来的每一下，躲开 / 弹反算全分，举盾挡住算半分，挨中不算；他一下都没打出来算满分
+  //   进攻：打出失衡、击飞、破防、终结技、派生、引爆、打断、绝技。按这一场对手的血量折算，短的场次和长的场次一样能拿满
+  //   连击：剑盾 30 连拿满；大剑出手慢，24 连就算满；双持出手快，要 36 连
+  var GRADE_GOLD = { S: 10, A: 6, B: 3, C: 0, D: 0 }, GRADE_AT = { S: 90, A: 78, B: 66, C: 52 }, COMBO_PAR = { sword: 30, great: 24, dual: 36 };
+  function fightScore(run) {
+    var st = run.st, mc = st.maxCombo || 0, clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+    var hurtR = clamp01((st.taken || 0) / run.maxHp);
+    var ans = st.parries + st.dodges, blk = st.blocks || 0, faced = ans + blk + (st.hurts || 0), defR = faced ? (ans + 0.5 * blk) / faced : 1;
+    var ehp = 0, i; for (i = 0; i < run.es.length; i++) if (!run.es[i].ally) ehp += run.es[i].maxHp;
+    var size = Math.max(4, ehp / (weaponDmg(run, false) * weaponOf(run).k));   // 这一场大概要砍多少下
+    var off = st.staggers * 2 + st.launches * 1.5 + st.breaks * 1.5 + (st.finishers + st.derives + st.bursts + st.interrupts) * 0.7 + st.ults * 2;
+    var parts = [
+      ["获胜", 30],
+      ["少挨打（掉血 " + Math.round(hurtR * 100) + "%）", Math.round(30 * (1 - hurtR))],
+      ["防守（躲闪弹反 " + ans + "，挨中 " + (st.hurts || 0) + "）", Math.round(15 * defR)],
+      ["进攻", Math.round(10 * clamp01(off / (size * 0.6)))],
+      ["最高连击 ×" + mc, Math.round(15 * clamp01(mc / (COMBO_PAR[run.weapon] || 30)))]
+    ], s = parts.reduce(function (a, p) { return a + p[1]; }, 0), g = s >= GRADE_AT.S ? "S" : s >= GRADE_AT.A ? "A" : s >= GRADE_AT.B ? "B" : s >= GRADE_AT.C ? "C" : "D";
+    return { score: s, grade: g, parts: parts, gold: GRADE_GOLD[g] };
+  }
   function winFight(run) {
     var prize = Math.round((20 + run.fight * 4 + run.p.favor / 4) * (run.hard ? 1.2 : 1));
     var bonus = demandDone(run) ? 25 + run.fight * 3 : 0;
     if (bonus) run.demands = (run.demands || 0) + 1;
-    run.gold += prize + bonus;
+    var sc = fightScore(run);
+    run.gold += prize + bonus + sc.gold;
     var last = run.fight >= ENEMIES.length - 1;
     var heal = 0;
     if (!last) { heal = Math.min(run.maxHp - run.p.hp, Math.round(run.maxHp * 0.3)); run.p.hp = Math.round(run.p.hp + heal); }
-    return { prize: prize, bonus: bonus, heal: heal, last: last };
+    return { prize: prize, bonus: bonus, heal: heal, last: last, score: sc };
   }
   // ---------- 兄弟逃亡：三轮限时生存战 + 尸坑里的「冤魂的化身」。哈尔德是 AI 队友 ----------
   DEFS.hald = { id: "hald", name: "哈尔德", cls: "哥哥", hp: 60, atk: 10, mercy: false, idle2h: true,
@@ -7439,10 +7486,11 @@ window.GLB_DATA = {
     if (rw === "smith") { if (run.wpn >= G_WPN_MAX && run.arm < 5) { run.arm++; smith = "护甲"; } else { run.wpn++; smith = "武器"; } }
     if (perk && !PERKS.some(function (p) { return !run.perks[p.id] && (!p.w || p.w === run.weapon); })) { perk = false; extra += 50 + r * 5; }
     extra = Math.round(extra * greed);
-    run.gold += prize + bonus + extra;
+    var sc = fightScore(run);
+    run.gold += prize + bonus + extra + sc.gold;
     var heal = Math.min(run.maxHp - run.p.hp, Math.round(run.maxHp * healK)); run.p.hp = Math.round(run.p.hp + heal);
     run.kills = (run.kills || 0) + run.es.length; run.glast = g.id;
-    return { prize: prize, bonus: bonus, extra: extra, heal: heal, perk: perk, smith: smith, relic: rw === "boss" && RELICS.some(function (x) { return !run.relics[x.id]; }) };
+    return { prize: prize, bonus: bonus, extra: extra, heal: heal, perk: perk, smith: smith, score: sc, relic: rw === "boss" && RELICS.some(function (x) { return !run.relics[x.id]; }) };
   }
   // 每日挑战：同一天所有人同一把武器、同一串闸门
   function dailyKey(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
@@ -7506,7 +7554,7 @@ window.GLB_DATA = {
     return run;
   }
 
-  root.Arena = { DEFS: DEFS, ORDER: ORDER, WEAPONS: WEAPONS, WEAPON_IDS: WEAPON_IDS, weaponOf: weaponOf, weaponsFor: weaponsFor, setWeapon: setWeapon, MOVES: MOVES, ENEMIES: ENEMIES, SHOP: SHOP, PERKS: PERKS, DEMANDS: DEMANDS,
+  root.Arena = { fightScore: fightScore, DEFS: DEFS, ORDER: ORDER, WEAPONS: WEAPONS, WEAPON_IDS: WEAPON_IDS, weaponOf: weaponOf, weaponsFor: weaponsFor, setWeapon: setWeapon, MOVES: MOVES, ENEMIES: ENEMIES, SHOP: SHOP, PERKS: PERKS, DEMANDS: DEMANDS,
                  newRun: newRun, startFight: startFight, winFight: winFight, judge: judge, weaponDmg: weaponDmg,
                  buy: buy, perkChoices: perkChoices, takePerk: takePerk, has: has, RELICS: RELICS, relicChoices: relicChoices, takeRelic: takeRelic, CAMP: CAMP, dailyKey: dailyKey, dailySeed: dailySeed, dailyWeapon: dailyWeapon, newDaily: newDaily,
                  demandDone: demandDone, demandProgress: demandProgress, mercyScore: mercyScore, mercyParts: mercyParts, MERCY_NEED: MERCY_NEED,
@@ -7519,6 +7567,7 @@ window.GLB_DATA = {
 (function (root) {
   var A = root.Arena, PI = Math.PI;
   var R_ARENA = 9.3, DK = 1.25;
+  var STYLE_AT = [4, 8, 13, 20, 30], COMBO_T = 5, STYLE_FAV = 0.03;   // 连击数到这些档位升一级评级；每级热度获取 +3%
   var COST = { ult: 15 };
   var ULT_NEED = 60, ULT_COST = 40;
   var SPIKE = { idle: 2.8, warn: 1.0, up: 0.5 };
@@ -7558,6 +7607,7 @@ window.GLB_DATA = {
     p.x = -3.5; p.z = 0; p.a = PI / 2; p.st = "free"; p.t = 0; p.chain = 0; p.power = 0; p.blocking = false; p.blockT = 0; p.blockCd = 0;
     p.inv = false; p.staDelay = 0; p.netted = 0; p.boost = 0; p.kx = 0; p.kz = 0; p.buf = {}; p.hitDone = false; p.moveK = 0; p.rx = 0; p.rz = 0; p.sx = 0; p.sz = 0;
     p.landed = 0; p.stab = false; p.riposte = false; p.quickC = 0; p.derived = false; p.heavyLock = false; p.ultN = 0; p.hzCd = 0; p.rev = 0; p.revN = 0; p.grace = 0;
+    p.combo = 0; p.comboT = 0; p.style = 0;
     for (i = 0; i < es.length; i++) initEnemy(run, es[i], i);
     var ally = null; for (i = 0; i < es.length; i++) if (es[i].ally) ally = es[i];
     // ally 友方（兄弟）  queue 还没入场的对手（生存战）  cap 同时在场上限  waveT 撑到这个秒数就赢
@@ -7568,7 +7618,18 @@ window.GLB_DATA = {
   function press(C, k) { C.p.buf[k] = 0.22; }
   function has(C, id) { return !!C.run.perks[id]; }
   function hasR(C, id) { return !!(C.run.relics && C.run.relics[id]); }
-  function fav(C, v) { C.p.favor = clamp(C.p.favor + v, 0, 100); }
+  function fav(C, v) { if (v > 0) v *= 1 + STYLE_FAV * (C.p.style || 0); C.p.favor = clamp(C.p.favor + v, 0, 100); }
+  // ---------- 连击 / 风格评级：连着打中、不挨打就往上涨；挨一下实的，或者 COMBO_T 秒没碰到人，清零。评级越高，热度涨得越快 ----------
+  function styleOf(n) { for (var i = STYLE_AT.length; i > 0; i--) if (n >= STYLE_AT[i - 1]) return i; return 0; }
+  function comboAdd(C, n) {
+    var p = C.p, st = C.run.st, s0 = p.style;
+    p.combo += n; p.comboT = COMBO_T; p.style = styleOf(p.combo);
+    if (p.combo > (st.maxCombo || 0)) st.maxCombo = p.combo;
+    if (p.style > s0) { if (p.style > (st.style || 0)) st.style = p.style; C.ev.push({ k: "style", lv: p.style }); }
+  }
+  function comboKeep(C) { if (C.p.combo > 0) C.p.comboT = COMBO_T; }   // 还在交手（砍在盾上、自己举盾挡住）：不涨数，但也不让它过期
+  function comboLive(C) { for (var i = 0; i < C.es.length; i++) { var e = C.es[i]; if (!e.ally && e.hp > 0 && e.st !== "enter" && e.st !== "wait" && e.st !== "down") return true; } return false; }
+  function comboBreak(C, hit) { var p = C.p; if (p.combo >= STYLE_AT[0]) C.ev.push({ k: "comboEnd", n: p.combo, hit: !!hit }); p.combo = 0; p.comboT = 0; p.style = 0; }
   function ultCost(run) { return run.perks.star ? 25 : ULT_COST; }
   function maxChain(C) { return C.W.chain + (has(C, "flow") ? 1 : 0); }
   function rollCost(C) { var c = C.W.rollCost - (has(C, "light") ? 6 : 0); return hasR(C, "fatroll") && C.p.hp < C.run.maxHp * 0.5 ? c * 0.5 : c; }
@@ -7743,6 +7804,7 @@ window.GLB_DATA = {
     var dmg = Math.max(1, Math.round((base * mult + add * (e.st === "stag" ? 1.3 : 1)) * (0.92 + 0.16 * rnd())));
     if (W.bleed && kind !== "heavy") { e.bleed = Math.min(bleedCap(C), e.bleed + 1); e.bleedT = 6; }
     e.hp = Math.max(C.tut ? 1 : 0, e.hp - dmg); st.dealt += dmg; st.best = Math.max(st.best, dmg); st.hits++;
+    if (guarded) comboKeep(C); else comboAdd(C, kind === "heavy" ? (p.power >= 0.6 ? 3 : 2) : 1);
     fav(C, guarded ? 0 : (kind === "light" ? (fin ? 4 : rip ? 5 : 1.5) : kind === "heavy" ? 4 + 2 * p.power + (broke ? 8 : 0) + burst : 3 / W.uHits + (W.uHits > 1 ? 1 : 0)) + (face ? 4 : 0));
     launch = exec && last && e.hp > 0;
     C.ev.push({ k: "phit", e: e, kind: kind, dmg: dmg, fin: fin, guarded: guarded, broke: broke, exec: exec, launch: launch, face: face, power: p.power, rip: rip, burst: burst, derived: kind === "heavy" && p.derived, stab: kind === "light" && p.stab, last: last, bleed: e.bleed });
@@ -7959,6 +8021,7 @@ window.GLB_DATA = {
     var p = C.p, wall = has(C, "wall"), taken = hurtPlayer(C, dmg * (wall ? 0.04 : 0.15));
     p.sta -= dmg * (wall ? 0.45 : 0.9) + extraSta; p.staDelay = 0.6;
     p.kx += Math.sin(toP) * kb * 0.5; p.kz += Math.cos(toP) * kb * 0.5;
+    C.run.st.blocks++; comboKeep(C);
     C.ev.push({ k: "block", dmg: taken });
     if (p.sta <= 0 && p.st !== "dead") { p.sta = 0; p.st = "gbreak"; p.t = 0; p.blocking = false; p.stab = false; fav(C, -6); C.ev.push({ k: "gbreak" }); }
   }
@@ -8031,17 +8094,18 @@ window.GLB_DATA = {
     var d = dist(p, e), toP = ang(p.x - e.x, p.z - e.z);
     if (d > mv.range || Math.abs(wrap(toP - e.a)) > mv.arc / 2) return false;
     if (p.st === "dead" || p.grace > 0) return true;
-    if (p.inv) { if (p.st === "roll") { run.st.dodges++; fav(C, 7); reward(C); C.ev.push({ k: "dodge" }); } return true; }
+    if (p.inv) { if (p.st === "roll") { run.st.dodges++; fav(C, 7); reward(C); comboAdd(C, 1); C.ev.push({ k: "dodge" }); } return true; }
     var dmg = enemyDmg(C, e, mv.dmg), kb = mv.push || (mv.unb ? 6 : 3.5);
     if (guardFront(p, ang(e.x - p.x, e.z - p.z)) && !mv.unb) {
       if (parryOk(C)) {
         stagger(C, e, 1.45); run.st.parries++; fav(C, 10); reward(C); p.riposte = true; p.sta = Math.min(run.maxSta, p.sta + 12);
-        e.kx -= Math.sin(toP) * 2; e.kz -= Math.cos(toP) * 2; C.ev.push({ k: "parry", e: e }); return true;
+        e.kx -= Math.sin(toP) * 2; e.kz -= Math.cos(toP) * 2; comboAdd(C, 2); C.ev.push({ k: "parry", e: e }); return true;
       }
       blockHit(C, dmg, mv.push ? 8 : 0, toP, kb); return true;
     }
     var t2 = hurtPlayer(C, dmg);
     fav(C, -5); p.kx += Math.sin(toP) * kb; p.kz += Math.cos(toP) * kb; e.landed = true;
+    run.st.hurts++; comboBreak(C, true);
     C.ev.push({ k: "hurt", e: e, dmg: t2, big: !!mv.unb, mv: e.atkK });
     if (p.st !== "dead") knock(p);
     return true;
@@ -8060,19 +8124,19 @@ window.GLB_DATA = {
         }
       } else if (Math.hypot(s.x - p.x, s.z - p.z) < (net ? 0.95 : 0.75) && p.st !== "dead") {
         if (p.grace > 0) continue;
-        if (p.inv) { if (p.st === "roll" && !s.dodged) { s.dodged = true; run.st.dodges++; fav(C, 7); reward(C); C.ev.push({ k: "dodge" }); } continue; }
+        if (p.inv) { if (p.st === "roll" && !s.dodged) { s.dodged = true; run.st.dodges++; fav(C, 7); reward(C); comboAdd(C, 1); C.ev.push({ k: "dodge" }); } continue; }
         if (net) { p.netted = 2.6; p.sta = Math.max(0, p.sta - 20); fav(C, -4); C.ev.push({ k: "netted", x: s.x, z: s.z }); C.shots.splice(i, 1); continue; }
         var ta = ang(s.vx, s.vz), dmg = enemyDmg(C, o, A.MOVES.javelin.dmg);
         if (guardFront(p, ta + PI)) {
           if (parryOk(C)) {
             run.st.parries++; run.st.reflects++; fav(C, 12); reward(C); p.sta = Math.min(run.maxSta, p.sta + 12);
             var bd = Math.hypot(o.x - s.x, o.z - s.z) || 1; s.vx = (o.x - s.x) / bd * 19; s.vz = (o.z - s.z) / bd * 19; s.back = true; s.t = 0;
-            C.ev.push({ k: "parry", e: o, jav: true }); continue;
+            comboAdd(C, 2); C.ev.push({ k: "parry", e: o, jav: true }); continue;
           }
           blockHit(C, dmg, 0, ta, 2.5); C.shots.splice(i, 1); continue;
         }
         var t2 = hurtPlayer(C, dmg); fav(C, -4); p.kx += Math.sin(ta) * 3; p.kz += Math.cos(ta) * 3; o.landed = true;
-        C.ev.push({ k: "hurt", e: o, dmg: t2, big: false, mv: "javelin" }); knock(p); C.shots.splice(i, 1); continue;
+        run.st.hurts++; comboBreak(C, true); C.ev.push({ k: "hurt", e: o, dmg: t2, big: false, mv: "javelin" }); knock(p); C.shots.splice(i, 1); continue;
       }
       if (s.t > (net ? 0.95 : 1.5) || Math.hypot(s.x, s.z) > R_ARENA + 0.6) { C.ev.push({ k: net ? "netLand" : "javLand", x: s.x, z: s.z }); C.shots.splice(i, 1); }
     }
@@ -8091,7 +8155,7 @@ window.GLB_DATA = {
   function hazPlayer(C, h, kx, kz) {
     var p = C.p, run = C.run, dmg = (7 + run.fight * 0.5) * (1 - 0.07 * run.arm) * (h.type === "fire" ? 0.8 : 1);
     var t = hurtPlayer(C, dmg); fav(C, -3); p.kx += kx; p.kz += kz;
-    C.ev.push({ k: "hzP", type: h.type, dmg: t }); knock(p);
+    comboBreak(C, true); C.ev.push({ k: "hzP", type: h.type, dmg: t }); knock(p);
   }
   function stepHaz(C, dt) {
     var p = C.p, i, j, e, cyc = SPIKE.idle + SPIKE.warn + SPIKE.up;
@@ -8164,6 +8228,7 @@ window.GLB_DATA = {
       }
     }
     if (!C.over) retarget(C);
+    if (p.comboT > 0 && !C.over && comboLive(C)) { p.comboT -= dt; if (p.comboT <= 0) comboBreak(C, false); }
     stepPlayer(C, dt);
     for (i = 0; i < es.length; i++) {
       e = es[i];
@@ -8195,7 +8260,7 @@ window.GLB_DATA = {
   }
 
   root.Combat = { create: create, step: step, press: press, helper: helper, canUlt: canUlt, ultCost: ultCost, maxChain: maxChain, lightW: lightW, heavyW: heavyW, chargeK: chargeK, bleedCap: bleedCap, alive: alive, active: active,
-                  ULT_NEED: ULT_NEED, COST: COST, R_ARENA: R_ARENA, SPIKE: SPIKE, wrap: wrap, ang: ang };
+                  ULT_NEED: ULT_NEED, COST: COST, STYLE_AT: STYLE_AT, COMBO_T: COMBO_T, R_ARENA: R_ARENA, SPIKE: SPIKE, wrap: wrap, ang: ang };
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
 <script>// 斗兽场 v3：剧情脚本「北狼」（十二场 + 支线 + 隐藏对手）
@@ -9117,6 +9182,7 @@ window.GLB_DATA = {
     lion: function () { if (!ctx) return; tone(95, 1.1, "sawtooth", 0.18, 60, 0.15); noise(1.1, "lowpass", 500, 1, 0.35, 0.12); },
     net: function () { noise(0.4, "bandpass", 1500, 0.8, 0.15, 0.05); },
     tick: function () { tone(1400, 0.04, "square", 0.03); },
+    style: function (lv) { var b = 392 * Math.pow(2, (lv || 1) * 2 / 12); tone(b, 0.12, "triangle", 0.09); setTimeout(function () { tone(b * 1.5, 0.22, "triangle", 0.09); }, 80); },
     coin: function () { tone(1800, 0.1, "square", 0.04); setTimeout(function () { tone(2400, 0.16, "square", 0.04); }, 70); },
     heart: function () { tone(60, 0.12, "sine", 0.35, 40); setTimeout(function () { tone(55, 0.14, "sine", 0.25, 38); }, 160); },
     crack: function () { noise(0.25, "highpass", 1200, 0.5, 0.35); tone(300, 0.25, "square", 0.06, 90); },
@@ -11751,6 +11817,11 @@ window.GLB_DATA = {
   var NF = A.ENEMIES.length;
 
   var lockHint = "";
+  function gradeLine() {
+    var all = gradesGot(), n = { S: 0, A: 0, B: 0 }, tot = 0;
+    A.ENEMIES.forEach(function (d) { var b = all[d.id]; if (b) { tot++; if (n[b.g] != null) n[b.g]++; } });
+    return tot ? "　评级 S×" + n.S + " A×" + n.A + " B×" + n.B + "（" + tot + " / " + A.ENEMIES.length + " 场）" : "";
+  }
   function titleScreen() {
     endFightView();
     if (glOk) GX.setVenue("arena");
@@ -11764,7 +11835,7 @@ window.GLB_DATA = {
     var dk = A.dailyKey(), dw = A.WEAPONS[A.dailyWeapon(dk)], dbest = dRec().days[dk];
     $("b_daily").textContent = "每日挑战 · " + dw.icon + " " + dw.name + (dbest ? " · 今日最佳 " + dbest : "");
     Sfx.music("calm");
-    $("endings").textContent = (got.length ? "已见结局 " + got.length + " / 3：" + got.map(function (k) { return "「" + names[k] + "」"; }).join(" ") : "") + (secretsGot().indexOf("varro") >= 0 ? "　隐藏对手「瓦罗」已击败" : got.length ? "　训练所里还有一个不在名册上的人" : "");
+    $("endings").textContent = (got.length ? "已见结局 " + got.length + " / 3：" + got.map(function (k) { return "「" + names[k] + "」"; }).join(" ") : "") + (secretsGot().indexOf("varro") >= 0 ? "　隐藏对手「瓦罗」已击败" : got.length ? "　训练所里还有一个不在名册上的人" : "") + gradeLine();
     var gk = gLoadCk(), gr = gRec();
     $("b_gcont").classList.toggle("hide", !gk);
     if (gk) $("b_gcont").textContent = "继续车轮战：第 " + (gk.fight + 1) + " 轮 · " + A.weaponOf(gk).name;
@@ -11968,7 +12039,35 @@ window.GLB_DATA = {
     }
     setCls("lowhp", "on", p.hp > 0 && p.hp < run.maxHp * 0.25);
     GX.setWave(p.favor >= 80);
+    comboTick();
   }
+  // 连击：数字 + 评级 + 一条倒计时。数字每涨一下弹一下；升级时换颜色、观众起哄
+  var STYLE_L = ["", "C", "B", "A", "S", "SS"], STYLE_W = ["", "有点意思", "漂亮！", "凶狠！", "北方的狼！", "沙场之王！"], comboSeen = 0;
+  function comboTick() {
+    var el = $("combo"), n = C ? C.p.combo || 0 : 0, lv = C ? C.p.style || 0 : 0;
+    if (n >= 2) {
+      setTx("cb_n", n); setTx("cb_r", STYLE_L[lv]); setTx("cb_w", STYLE_W[lv]); setW("cb_t", C.p.comboT, Cb.COMBO_T);
+      if (n !== comboSeen) { el.className = "on s" + lv; void el.offsetWidth; el.classList.add("pop"); }
+    } else if (comboSeen >= 2 && !el.classList.contains("brk")) el.className = "";
+    comboSeen = n;
+  }
+  function comboBroke(n) { var el = $("combo"); setTx("cb_n", n); el.className = "on brk"; setTimeout(function () { if (el.classList.contains("brk")) el.className = ""; }, 650); }
+  // 战后评分卡
+  var gradeT = 0;
+  function gradeKey() { return (run.hard ? "h_" : run.ng ? "n_" : "") + A.ENEMIES[run.fight].id; }
+  function gradesGot() { try { return JSON.parse(localStorage.getItem("colo3_grade2") || "{}"); } catch (e) { return {}; } }
+  function gradeShow(sc) {
+    var best = null, isNew = false;
+    if (!run.gaunt && !run.duo && !run.extra && !run.auto) {
+      var all = gradesGot(), k = gradeKey(); best = all[k];
+      if (!best || sc.score > best.s) { isNew = !!best; all[k] = { g: sc.grade, s: sc.score }; try { localStorage.setItem("colo3_grade2", JSON.stringify(all)); } catch (e) {} }
+    }
+    $("gr_g").textContent = sc.grade; $("gr_s").innerHTML = "评分 <b>" + sc.score + "</b>" + (sc.gold ? "　评级赏钱 <b>+" + sc.gold + "</b>💰" : "") + (isNew ? "　<b class='new'>新纪录！</b>（之前 " + best.g + " · " + best.s + "）" : best && best.s >= sc.score ? "　本场最佳 " + best.g + " · " + best.s : "");
+    $("gr_p").innerHTML = sc.parts.map(function (p) { return "<span>" + esc(p[0]) + " <b>+" + p[1] + "</b></span>"; }).join("");
+    var el = $("grade"); el.className = "g" + sc.grade; void el.offsetWidth; el.classList.add("on");
+    clearTimeout(gradeT); if (sc.grade === "S" || sc.grade === "A") gradeT = setTimeout(function () { Sfx.style(sc.grade === "S" ? 4 : 2); }, 380);
+  }
+  function gradeHide() { clearTimeout(gradeT); $("grade").className = ""; $("combo").className = ""; }
   function banner(text, sub) { var b = $("banner"); b.innerHTML = esc(text) + (sub ? "<small>" + esc(sub) + "</small>" : ""); b.classList.remove("show"); void b.offsetWidth; b.classList.add("show"); }
   var subT = 0;
   function subline(name, text, ms) { var el = $("subline"); el.innerHTML = "<b>" + esc(name) + "</b>" + esc(text); el.classList.add("on"); clearTimeout(subT); subT = setTimeout(function () { el.classList.remove("on"); }, ms || 3500); }
@@ -12085,6 +12184,7 @@ window.GLB_DATA = {
     document.body.classList.remove("auto");
     demoStop(true);
     C = null; bot = null; GX.live = false; cut = {}; inputLock = false; pausedFlag = false; tut = null; $("tut").classList.add("hide");
+    $("combo").className = ""; comboSeen = 0; gradeHide();
     $("bars").classList.remove("on"); $("b_pause").classList.add("hide"); $("b_pause").textContent = "⏸";
     Sfx.quiet = false; if (glOk) { GX.setPit(false); GX.setVenue("arena"); GX.setCrowd(true); }
     $("allybox").classList.add("hide"); $("b_hlp").classList.add("hide"); $("b_spd").classList.add("hide"); GX.speed = +SET.spd || 1;
@@ -12496,6 +12596,12 @@ window.GLB_DATA = {
           break;
         case "target": cache = {}; hudStatic(); if (ok && C.es.length > 1) GX.ring(e.x, e.z, 0xff5a3a, 1.8); break;
         case "swing": Sfx.whoosh(v.kind === "heavy" ? 1.4 : C.W.bleed ? 0.8 : 1); break;
+        case "style":
+          Sfx.style(v.lv); GX.cheer(0.5 + 0.1 * v.lv); if (v.lv >= 3) { Sfx.roar(0.4 + 0.15 * v.lv); buzz(20); }
+          if (v.lv >= 2) GX.floatText(STYLE_L[v.lv] + " · " + STYLE_W[v.lv], "fav", ok ? V(P).add(new THREE.Vector3(0, 1.25, 0)) : null);
+          tip("combo", "连着打中、不挨打，右边的连击就往上涨：重击和弹反算两下。评级越高，观众热得越快，打完的评分也越高。挨一下实的就清零。", 6500);
+          break;
+        case "comboEnd": if (v.hit) comboBroke(v.n); break;
         case "interrupt": GX.floatText("打断！", "good", over(E)); Sfx.pommel(1.2); Sfx.clang(0.6); GX.cheer(0.6); buzz(18); break;
         case "roll": Sfx.whoosh(0.7); if (ok) GX.puff(p.x, 0, p.z, 3, 1.1); break;
         case "wind":
@@ -12646,8 +12752,10 @@ window.GLB_DATA = {
     banner("胜 利", "奖金 +" + w.prize + (w.bonus ? "　悬赏 +" + w.bonus : "") + (w.extra ? "　额外 +" + w.extra : "") + (w.smith ? "　" + w.smith + " Lv+1" : ""));
     Sfx.music("calm");
     if (w.bonus) Sfx.coin();
-    if (glOk && C) { GX.cine({ az: -0.5, pol: 1.38, dist: 6, tx: C.p.x, ty: 1.6, tz: C.p.z, k: 2.5 }); cut.pPose = "show"; await wait(1300); cut.pPose = null; }
-    else await wait(800);
+    if (w.score) gradeShow(w.score);
+    if (glOk && C) { GX.cine({ az: -0.5, pol: 1.38, dist: 6, tx: C.p.x, ty: 1.6, tz: C.p.z, k: 2.5 }); cut.pPose = "show"; await wait(w.score ? 2700 : 1300); cut.pPose = null; }
+    else await wait(w.score ? 2200 : 800);
+    gradeHide();
   }
   // 了结：六种处决演出，轮着来（一轮内不重复）；终局固定用「狼跃」
   // 全部用模型自带的动画片段拼接：cut.pClip / cut.eClip = [片段名, 时间点, 过渡秒数]，按场景时钟推进，所以命中停顿和慢镜头对它同样生效
@@ -12853,7 +12961,7 @@ window.GLB_DATA = {
     if (can.length < 2) return Promise.resolve();
     return new Promise(function (res) {
       var def = def0 || A.ENEMIES[run.fight];
-      $("wp_p").innerHTML = (def0 ? "对手：" : "这一场：") + esc(def.name) + "（" + esc(def.cls) + "）。" + esc(def.desc) + "<br><span style='color:var(--gold);font-size:12.5px'>奥托：" + esc(def.tip) + "</span><br><span style='font-size:12px'>铁匠等级三把共用，换武器不吃亏。</span>";
+      $("wp_p").innerHTML = (def0 ? "对手：" : "这一场：") + esc(def.name) + "（" + esc(def.cls) + "）。" + esc(def.desc) + "<br><span style='color:var(--gold);font-size:12.5px'>奥托：" + esc(def.tip) + "</span><br><span style='font-size:12px'>铁匠等级三把共用，换武器不吃亏。</span>" + (function () { var b = def0 || run.gaunt || run.duo ? null : gradesGot()[gradeKey()]; return b ? "<br><span style='font-size:12.5px'>这一场你的最佳评级：<b style='color:var(--gold)'>" + b.g + "</b>（" + b.s + " 分）" + (b.g !== "S" ? "，还能更漂亮。" : "") + "</span>" : ""; })();
       $("wp3").innerHTML = A.WEAPON_IDS.map(function (k, i) {
         var w = A.WEAPONS[k], ok = can.indexOf(k) >= 0, isNew = ok && !run.hard && run.fight === w.from && w.from > 0;
         return "<button class='pk" + (k === run.weapon ? " cur" : "") + "' data-id='" + k + "'" + (ok ? "" : " disabled") + "><em>" + w.icon + "</em><div><b>" + (i + 1) + ". " + w.name + (k === run.weapon && ok ? "（上一场）" : "") + "</b>" +
@@ -12961,7 +13069,7 @@ window.GLB_DATA = {
     $("hud").classList.add("hide");
     var def = run.e.def;
     $("en_t").textContent = "你倒下了";
-    $("en_p").innerHTML = esc(S.DEATH[def.id] || S.DEATH[run.es[0].def.id] || "") + "<br>倒在第 " + (run.fight + 1) + " 场，对手是「" + def.name + "」，他还剩 " + Math.round(run.e.hp / run.e.maxHp * 100) + "% 生命。<br><span style='color:var(--gold)'>奥托：" + esc(def.tip) + "</span>";
+    $("en_p").innerHTML = esc(S.DEATH[def.id] || S.DEATH[run.es[0].def.id] || "") + "<br>倒在第 " + (run.fight + 1) + " 场，对手是「" + def.name + "」，他还剩 " + Math.round(run.e.hp / run.e.maxHp * 100) + "% 生命。" + (run.e.hp > 0 && run.e.hp <= run.e.maxHp * 0.25 ? "<b style='color:#ff8a6a'>就差一点。</b>" : "") + (run.st && run.st.maxCombo >= 8 ? "这一场你最高打出了 " + run.st.maxCombo + " 连击。" : "") + "<br><span style='color:var(--gold)'>奥托：" + esc(def.tip) + "</span>";
     $("b_retry").textContent = "重打这一场"; $("b_retry").classList.remove("hide"); show("ov_end");
   }
 
